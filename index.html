@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Simulation Breaks - PDF</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --dark-bg: #111; /* প্রিন্টের জন্য আমরা সাদা রাখব, কিন্তু থিম ডার্ক */
+            --matrix-green: #008f11; /* ম্যাট্রিক্স গ্রিন */
+            --cyber-blue: #00adb5; /* সাইবার ব্লু */
+            --islamic-gold: #d4ac0d;
+            --text-main: #222831;
+            --bg-paper: #ffffff;
+            --section-bg: #f4f7f6;
+        }
+
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+            color: var(--text-main);
+            background: #e0e0e0;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--bg-paper);
+            padding: 50px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            position: relative;
+            border-top: 10px solid var(--text-main);
+        }
+
+        /* হেডার ডিজাইন */
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 2px dashed #ccc;
+            padding-bottom: 20px;
+        }
+
+        h1 {
+            font-family: 'Share Tech Mono', 'Hind Siliguri', monospace;
+            font-size: 2.8em;
+            margin: 0;
+            color: var(--text-main);
+            letter-spacing: -1px;
+            text-transform: uppercase;
+        }
+
+        .glitch-text {
+            color: var(--cyber-blue);
+            position: relative;
+        }
+
+        h2 {
+            font-size: 1.2em;
+            color: #555;
+            margin-top: 5px;
+            font-weight: 600;
+        }
+
+        /* ইন্ট্রো বক্স */
+        .intro-box {
+            background: #222;
+            color: #0f0; /* টার্মিনাল লুক */
+            font-family: 'Share Tech Mono', 'Hind Siliguri', monospace;
+            padding: 15px 20px;
+            border-radius: 5px;
+            margin-bottom: 30px;
+            border-left: 5px solid var(--cyber-blue);
+        }
+
+        /* চ্যাপ্টার ডিজাইন */
+        .chapter {
+            margin-bottom: 30px;
+            page-break-inside: avoid;
+        }
+
+        .chapter-title {
+            font-size: 1.4em;
+            font-weight: 700;
+            color: var(--text-main);
+            border-bottom: 2px solid var(--text-main);
+            display: inline-block;
+            margin-bottom: 15px;
+            padding-bottom: 2px;
+        }
+
+        .tech-analogy {
+            background: #eef2f5;
+            padding: 15px;
+            border-left: 4px solid var(--cyber-blue);
+            margin-bottom: 10px;
+            border-radius: 0 5px 5px 0;
+        }
+
+        .islamic-view {
+            background: #f0f8f0;
+            padding: 15px;
+            border-left: 4px solid var(--matrix-green);
+            border-radius: 0 5px 5px 0;
+        }
+
+        .label {
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.85em;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .tech-label { color: #007bb5; }
+        .islam-label { color: #27ae60; }
+        .skeptic-label { color: #c0392b; }
+
+        /* অ্যাকশন প্ল্যান */
+        .action-plan {
+            background: #2c3e50;
+            color: white;
+            padding: 25px;
+            border-radius: 8px;
+            margin-top: 40px;
+        }
+
+        .action-plan h3 {
+            margin-top: 0;
+            border-bottom: 1px solid #555;
+            padding-bottom: 10px;
+            color: var(--cyber-blue);
+        }
+
+        .action-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .action-list li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .check-icon {
+            color: var(--matrix-green);
+            margin-right: 10px;
+            font-weight: bold;
+        }
+
+        /* ফুটার */
+        footer {
+            margin-top: 50px;
+            text-align: center;
+            font-size: 0.9em;
+            color: #666;
+            border-top: 1px solid #ddd;
+            padding-top: 20px;
+        }
+
+        .bio-link {
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        .bio-link a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: bold;
+            border-bottom: 2px solid var(--cyber-blue);
+            margin: 0 5px;
+        }
+
+        @media print {
+            body { background: white; padding: 0; }
+            .container { box-shadow: none; border-top: none; width: 100%; padding: 20px; }
+            .intro-box { background: #eee; color: #000; border: 1px solid #ccc; }
+            .action-plan { background: #eee; color: #000; border: 1px solid #000; }
+            .action-plan h3 { color: #000; border-color: #999; }
+            a { text-decoration: none; color: black; }
+            
+            /* কালার প্রিন্ট নিশ্চিত করতে */
+            .tech-analogy, .islamic-view, .intro-box, .action-plan {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>THE SIMULATION <span class="glitch-text">BREAKS</span> 🌌</h1>
+        <h2>মৃত্যু, বিজ্ঞান এবং আখেরাতের লজিক্যাল সমীকরণ</h2>
+        <small>(Beyond The Matrix of Life)</small>
+    </header>
+
+    <div class="intro-box">
+        <strong>&gt; SYSTEM_MSG: THE GLITCH</strong><br>
+        আমরা মনে করি এই পৃথিবীটাই সব। কিন্তু মাঝে মাঝে 'দেজা ভ্যু' (Déjà vu) বা সত্য স্বপ্ন আমাদের সিগন্যাল দেয় যে—আমাদের অস্তিত্বের পরিধি এই ৩-ডাইমেনশনাল পৃথিবীর বাইরেও বিস্তৃত। মৃত্যু হলো সেই মুহূর্ত যখন আমরা <span style="background:black; color:white; padding:0 4px;">VR Headset</span> খুলে ফেলি।
+    </div>
+
+    <div class="chapter">
+        <div class="chapter-title">অধ্যায় ১: এনার্জি প্যারাডক্স (The Soul Energy)</div>
+        
+        <div class="tech-analogy">
+            <span class="label tech-label">Logic (Physics)</span>
+            বিজ্ঞান যখন বলে কিছুই ধ্বংস হয় না। থার্মোডাইনামিক্সের প্রথম সূত্র বলে, মহাবিশ্বের মোট শক্তি ধ্রুবক। আপনার শরীরের ইলেকট্রিক্যাল ইম্পালস বা চেতনা (Consciousness) মৃত্যুর পর কোথায় যায়?
+        </div>
+        
+        <div class="islamic-view">
+            <span class="label islam-label">Islamic View</span>
+            আল্লাহ বলেছেন, <em>"তোমরা ছিলে মৃত (অস্তিত্বহীন), তিনি তোমাদের জীবন দিলেন। আবার মৃত্যু দেবেন, আবার জীবন দেবেন।"</em> (সূরা বাকারা: ২৮)।<br>
+            <strong>সিদ্ধান্ত:</strong> আমরা লুপের মধ্যে নেই, আমরা লিনিয়ার জার্নিতে আছি।
+        </div>
+    </div>
+
+    <div class="chapter">
+        <div class="chapter-title">অধ্যায় ২: স্লিপ মোড বনাম শাটডাউন</div>
+        
+        <div class="tech-analogy">
+            <span class="label tech-label">Tech Analogy</span>
+            ল্যাপটপ 'Sleep Mode'-এ গেলে স্ক্রিন কালো থাকে, কিন্তু ব্যাকগ্রাউন্ডে প্রসেসর সচল থাকে। ঘুমও তাই। আর মৃত্যু হলো 'Log Out' করা, যাতে করে আপনি অন্য সিস্টেমে (আখেরাত) 'Log In' করতে পারেন।
+        </div>
+        
+        <div class="islamic-view">
+            <span class="label islam-label">Hadith</span>
+            রাসূল (সা.) বলেছেন, <em>"কবর হলো জান্নাতের একটি বাগান অথবা জাহান্নামের একটি গর্ত।"</em><br>
+            অর্থাৎ, বরজখ কোনো 'শূন্যস্থান' (Void) নয়, এটি একটি অ্যাক্টিভ ওয়েটিং লাউঞ্জ।
+        </div>
+    </div>
+
+    <div class="chapter">
+        <div class="chapter-title">অধ্যায় ৩: ডিএনএ রিকনস্ট্রাকশন (The Resurrection Code)</div>
+        
+        <div class="tech-analogy">
+            <span class="label skeptic-label">Skepticism vs AI View</span>
+            <strong>নাস্তিকদের প্রশ্ন:</strong> শরীর তো মাটিতে মিশে সার হয়ে গেল, এটা আবার মানুষ হবে কিভাবে?<br>
+            <strong>AI & Bio-Tech View:</strong> ১ গ্রাম ডিএনএ-তে ২১৪ পেটাবাইট ডাটা স্টোর করা যায়। আল্লাহ যদি মহাবিশ্বের কোডার হন, তবে আপনার 'ব্যাকআপ ফাইল' (Tailbone/আজবুল জানাব) থেকে আপনাকে পুনরায় 'রেন্ডারিং' (Render) করা কি তাঁর জন্য কঠিন?
+        </div>
+        
+        <div class="islamic-view">
+            <span class="label islam-label">Quran</span>
+            <em>"তিনিই প্রথমবার সৃষ্টি করেছেন, এবং তিনিই পুনরায় সৃষ্টি করবেন। আর এটি (দ্বিতীয়বার) তাঁর জন্য আরও সহজ।"</em> (সূরা রুম: ২৭)
+        </div>
+    </div>
+
+    <div class="chapter">
+        <div class="chapter-title">অধ্যায় ৪: দ্য ফাইনাল রিয়ালিটি (The Awakening)</div>
+        <p style="font-size: 1.1em;">
+            <strong>যখন সিমুলেশন শেষ হবে:</strong> কিয়ামতের দিন আমরা বুঝব, দুনিয়ার জীবনটা ছিল মাত্র কয়েক ঘণ্টার একটা স্বপ্ন। সেদিন কোনো 'Reload' বা 'Restart' বাটন থাকবে না।
+        </p>
+    </div>
+
+    <div class="action-plan">
+        <h3>⚡ ACTION PLAN (What Now?)</h3>
+        <ul class="action-list">
+            <li><span class="check-icon">[ / ]</span> মৃত্যুকে ভয় না পেয়ে 'প্রস্তুতি' নিন।</li>
+            <li><span class="check-icon">[ / ]</span> আপনার 'লিগ্যাসি' বা ডিজিটাল ফুটপ্রিন্ট ক্লিন করুন (সোশ্যাল মিডিয়া থেকে হারাম ডিলিট করুন)।</li>
+            <li><span class="check-icon">[ / ]</span> এমন ইনভেস্টমেন্ট করুন (সদকায়ে জারিয়া) যা আপনার মৃত্যুর পরও 'রয়্যালটি ইনকাম' জেনারেট করবে।</li>
+        </ul>
+    </div>
+
+    <footer>
+        <p style="font-style: italic; font-weight: bold;">"জীবন কোনো র‍্যান্ডম ঘটনা নয়, এটি একটি নিখুঁতভাবে কোড করা প্রোগ্রাম। প্রোগ্রামারের (আল্লাহ) সাথে দেখা করার প্রস্তুতি নিন।"</p>
+        
+        <div style="margin-top: 20px;">
+            <strong>এহতেশামুল হক নাঈম</strong><br>
+            <span style="color: #555;">AI Engineer & Islamic Scholar</span>
+        </div>
+
+        <div class="bio-link">
+            <a href="https://www.facebook.com/naeemazhar2" target="_blank">Facebook</a> |
+            <a href="https://www.youtube.com/@IHTISHAMUL" target="_blank">YouTube</a>
+        </div>
+    </footer>
+</div>
+
+</body>
+</html>
